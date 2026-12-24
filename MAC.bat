@@ -1,0 +1,4 @@
+@echo off
+setlocal
+powershell.exe -NoLogo -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { exit 1 }; $failed=$false; $adapters=@(Get-NetAdapter -Physical -IncludeHidden); if (-not $adapters.Count) { exit 2 }; $rng=[System.Security.Cryptography.RandomNumberGenerator]::Create(); $used=@{}; try { foreach ($a in $adapters) { try { do { $b=New-Object byte[] 6; $rng.GetBytes($b); $b[0]=2; $mac=($b | ForEach-Object { $_.ToString('X2') }) -join '' } while ($used.ContainsKey($mac)); $used[$mac]=$true; Set-NetAdapter -InputObject $a -MacAddress $mac -Confirm:$false -ErrorAction Stop | Out-Null } catch { $failed=$true } } } finally { $rng.Dispose() }; if ($failed) { exit 3 }; exit 0" >nul 2>&1
+exit /b %errorlevel%
