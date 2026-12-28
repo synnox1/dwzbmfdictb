@@ -3022,6 +3022,20 @@ reg delete "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModel\StateReposit
 reg delete "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModel\StateRepository\Cache\Package\Data\182" /f >nul 2>&1
 
 :: ==========================================
+:: 5b. KEFIR / UNITY / SENTRY / EAC_EOS / EPIC EOS TRACES
+:: ==========================================
+echo [*] Cleaning Kefir, Unity, Sentry, EasyAntiCheat EOS and Epic EOS traces...
+reg delete "HKCU\Software\Kefir\Rob Run" /f >nul 2>&1
+reg delete "HKCU\Software\Kefir" /f >nul 2>&1
+reg delete "HKCU\Software\Unity\UnityGraphicsQuality" /f >nul 2>&1
+reg delete "HKCU\Software\EasyAntiCheat_EOS" /f >nul 2>&1
+reg delete "HKLM\SOFTWARE\EasyAntiCheat_EOS" /f >nul 2>&1
+reg delete "HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS" /f >nul 2>&1
+reg delete "HKLM\SYSTEM\CurrentControlSet\Services\EasyAntiCheat_EOSSys" /f >nul 2>&1
+reg delete "HKLM\SYSTEM\CurrentControlSet\Services\EasyAntiCheat_EOS\Attestation" /f >nul 2>&1
+reg delete "HKLM\SYSTEM\CurrentControlSet\Services\Tpm\PlatformQuoteKeys\EacQuoteKey" /f >nul 2>&1
+
+:: ==========================================
 :: 6. RANDOMIZE HARDWARE IDS & BINARY DNS
 :: ==========================================
 echo [*] Randomizing HWIDs, Machine GUIDs, and Binary Network Data...
@@ -3099,6 +3113,30 @@ for %%d in (%app_dirs%) do (
     if exist "%%d" (
         del /s /f /q "%%d\*.*" >nul 2>&1
         rmdir /s /q "%%d" >nul 2>&1
+    )
+)
+
+:: Kefir / Unity / Sentry / EasyAntiCheat EOS / Epic EOS traces
+for %%d in (
+    "%USERPROFILE%\AppData\LocalLow\Kefir"
+    "%LOCALAPPDATA%\Kefir"
+    "%APPDATA%\Kefir"
+    "%USERPROFILE%\AppData\LocalLow\Unity\Analytics"
+    "%LOCALAPPDATA%\Unity\Analytics"
+    "%LOCALAPPDATA%\Unity\UnityAnalytics"
+    "%LOCALAPPDATA%\Sentry"
+    "%APPDATA%\Sentry"
+    "%ProgramData%\EasyAntiCheat_EOS"
+    "%ProgramData%\EasyAntiCheat"
+    "%LOCALAPPDATA%\EasyAntiCheat_EOS"
+    "%APPDATA%\EasyAntiCheat_EOS"
+    "%LOCALAPPDATA%\EpicOnlineServices"
+    "%LOCALAPPDATA%\Epic Online Services"
+    "C:\Windows\System32\LogFiles\EasyAntiCheat"
+) do (
+    if exist "%%~d" (
+        del /s /f /q "%%~d\*.*" >nul 2>&1
+        rmdir /s /q "%%~d" >nul 2>&1
     )
 )
 
